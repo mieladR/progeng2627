@@ -5,6 +5,9 @@
 #include <fstream>
 #include <vector>
 
+//whilst the input vector is already technically 1d, twod_to_oned() allows us to read
+//the 1d vector w.r.t. the fact that it's actually an n*n grid
+
 int twod_to_oned(int row, int col, int rowlen){
 
     return row*rowlen+col;
@@ -19,6 +22,9 @@ int mfind(int n, const std::vector<int>& v){
     return -1;
 }
 
+
+// from j=1 to j=v.size(), we input j for each iteration into mfind()
+// which searches v for instances of j (named n within mfind)
 bool check_sequence(const std::vector<int>& v){
     for(int j=1; j<=v.size(); j++){
         if(mfind(j, v) == -1){
