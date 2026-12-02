@@ -15,23 +15,17 @@ int mfind(int n, const std::vector<int>& v){
         if(v[i] == n){
             return i;
         }
-    return -1;
     }
+    return -1;
 }
 
 bool check_sequence(const std::vector<int>& v){
-    int acc = 0;
-    for(int j=0; j<v.size(); j++){
+    for(int j=1; j<=v.size(); j++){
         if(mfind(j, v) == -1){
             return false;
         }
-        else{
-            acc++;
-        }
     }
-    if(acc == v.size()){
-        return true;
-    }
+    return true;
 }
 
 void get_row(int r, const std::vector<int>& in, std::vector<int>& out){
@@ -53,7 +47,7 @@ void get_subsq(int subs, const std::vector<int>& in, std::vector<int>& out){
     int start_row = subsq_size*(subs / subsq_size);
     int start_col = subsq_size*(subs % subsq_size);
     for (int i = 0; i < subsq_size; i++){
-        for (int j=0; j < subsq_size; i++){
+        for (int j=0; j < subsq_size; j++){
             out.push_back(in[twod_to_oned(start_row + i, start_col + j, size)]);
         }
     }
@@ -127,4 +121,14 @@ int main(int argc, char* argv[]){
         }
         std::cout << std::endl;
     }
+    bool valid = valid_sudoku(s);
+
+    if(valid){
+        std::cout << "valid" << std::endl;
+    }
+    else{
+        std::cout << "not valid" << std::endl; 
+    }
+
 }
+
